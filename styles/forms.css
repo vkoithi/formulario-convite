@@ -1,0 +1,36 @@
+main {
+    width: 55%;
+    min-width: 55%;
+    height: 100%;
+
+    padding: 7rem 2rem 2rem 2rem;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    background-color: var(--shape-body);
+    border-radius: 15px;
+
+    & h1 {
+        font: var(--font-heading-md);
+        color: var(--text-heading);
+        margin-bottom: 2.5rem;
+    }
+
+    .calendar .section-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 2rem;
+    }
+
+    .calendar .section-title span {
+        font: var(--font-heading-sm);
+        color: var(--text-heading);
+    }
+
+    .calendar .section-title img {
+        width: 24px;
+        height: 24px;
+    }
+}
