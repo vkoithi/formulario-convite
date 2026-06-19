@@ -1,9 +1,8 @@
 main {
-    width: 55%;
-    min-width: 55%;
+    flex: 1;
     height: 100%;
 
-    padding: 7rem 2rem 2rem 2rem;
+    padding: 6rem 2rem 2rem 2rem;
     overflow-y: auto;
 
     box-sizing: border-box;
@@ -29,8 +28,15 @@ main {
         color: var(--text-heading);
     }
 
-    .calendar .section-title img {
+    .calendar .section-title svg path {
         width: 24px;
         height: 24px;
+        color: var(--input-placeholder);
     }
+}
+
+.main-container {
+    max-width: 1280px; 
+    width: 100%;
+    margin: 0 auto; 
 }

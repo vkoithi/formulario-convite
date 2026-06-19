@@ -1,0 +1,89 @@
+fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.input-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.input-row > .input-wrapper {
+    flex: 1; 
+}
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 1.5rem;
+
+        & input[type="text"],
+        & input[type="date"],
+        & textarea {
+            background-color: var(--input-base);
+            border: 1px solid var(--input-stroke);
+            border-radius: 6px;
+            padding: 20px;    
+
+            outline: none;
+            transition: border-color 0.3s;
+            
+            color: var(--text-body);
+            color-scheme: dark;
+        }
+
+        & input::placeholder,
+        & textarea::placeholder {
+        color: var(--input-placeholder);
+        }
+
+        & input:focus,
+        & textarea:focus {
+        border-color: var(--brand-light); 
+        }
+}
+
+.input-wrapper label {
+    font: var(--font-body-sm);
+    color: var(--text-body);
+}
+
+.input-wrapper textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.switch-container {
+    display: flex;
+    background-color: var(--input-base);
+    border: 2px solid var(--input-stroke);
+    border-radius: 8px;
+    gap: 2px;
+}
+
+.radio-wrapper {
+    flex: 1;
+    margin: 7px;
+
+    & input {
+        display: none;
+    }
+
+    & label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 4px 1px;
+
+        border-radius: 6px;        
+        transition: all 0.2s ease-in-out;
+    }
+
+    & input:checked + label {
+        background-color: var(--shape-hover);
+        color: var(--text-heading); 
+    }
+}

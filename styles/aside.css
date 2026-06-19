@@ -1,6 +1,6 @@
 .sidebar {
-    width: 45%;
-    min-width: 45%;
+    width: 450px;
+    min-width: 450px;
     height: 100%;
     background-color: var(--shape-body);
     overflow: hidden;
@@ -11,7 +11,7 @@
     background-image: url(../assets/image/Background.png);
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: center;
+    background-position: center bottom;
     border-radius: 15px;
 }
 
