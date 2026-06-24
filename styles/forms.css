@@ -1,8 +1,9 @@
 main {
     flex: 1;
     height: 100%;
+    font: var(--text-body-sm);
 
-    padding: 6rem 2rem 2rem 2rem;
+    padding: 6rem 12rem 6rem 12rem;
     overflow-y: auto;
 
     box-sizing: border-box;
@@ -29,8 +30,8 @@ main {
     }
 
     .calendar .section-title svg path {
-        width: 24px;
-        height: 24px;
+        width: 32px;
+        height: 32px;
         color: var(--input-placeholder);
     }
 }
