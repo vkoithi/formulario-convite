@@ -278,8 +278,10 @@ fieldset {
         display: flex;
         align-items: center;
         gap: 8px;
+        min-width: 119px;
+        height: 40px;
+        justify-content: center;
 
-        padding: 10px 14px;
         border-radius: 8px;
 
         background-color: var(--shape-button);
@@ -287,14 +289,67 @@ fieldset {
         font: var(--font-body-sm);
 
         cursor: pointer;
-      }
 
+            & img {
+                height: 16px;
+                width: 16px;
+            }
+      }
 
     & .file-name {
         color: var(--input-placeholder);
         font: var(--font-body-sm);
     }
 }
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--danger);
+    font: var(--font-body-xs);
+
+    & img {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.file-upload {
+    & input:user-invalid ~ .file-button {
+        outline: 1px solid var(--danger);
+    }
+
+    & input:user-invalid ~ .file-name {
+        color: var(--danger);
+    }
+}
+
+.input-wrapper:has(input:user-invalid) {
+    & .error-message {
+        display: flex;
+    }
+}
+
+.information-contact{
+    margin-top: .5rem;
+}
+
+.contact-data {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    & span {
+        font: var(--font-heading-sm);
+    }
+}
+
+.data-name {
+    display: block;
+}
+
 
 
 
