@@ -1,0 +1,43 @@
+main {
+    flex: 1;
+    height: 100%;
+    font: var(--font-body-sm);
+
+    padding: 6rem 12rem 6rem 12rem;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    background-color: var(--shape-body);
+    border-radius: 15px;
+
+    & h1 {
+        font: var(--font-heading-md);
+        color: var(--text-heading);
+        margin-bottom: 2.5rem;
+    }
+
+    .calendar .section-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 2rem;
+    }
+
+    .calendar .section-title span {
+        font: var(--font-heading-sm);
+        color: var(--text-heading);
+    }
+
+    .calendar .section-title svg path {
+        width: 32px;
+        height: 32px;
+        color: var(--input-placeholder);
+    }
+}
+
+.main-container {
+    max-width: 1280px; 
+    width: 100%;
+    margin: 0 auto; 
+}
