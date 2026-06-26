@@ -7,7 +7,7 @@
 <p align="center">
   <img
     alt="Preview do projeto Festivite"
-    src=".assets/Project-README.png"
+    src="./assets/Project-README.png"
     width="100%"
   >
 </p>
@@ -37,8 +37,6 @@ O projeto foi desenvolvido para praticar estruturação de formulários, estiliz
 
 ## Estrutura das pastas
 
-```text
-.
 ├── index.html
 ├── styles/
 │   ├── index.css
