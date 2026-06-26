@@ -36,7 +36,7 @@
 }
 
 .subtitle {
-    font-family: var(--font-body-md);
+    font: var(--font-body-md);
     margin: .5rem 0 0 2rem;
 }
 

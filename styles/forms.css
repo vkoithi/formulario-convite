@@ -1,7 +1,7 @@
 main {
     flex: 1;
     height: 100%;
-    font: var(--text-body-sm);
+    font: var(--font-body-sm);
 
     padding: 6rem 12rem 6rem 12rem;
     overflow-y: auto;

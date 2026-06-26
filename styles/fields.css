@@ -14,35 +14,31 @@ fieldset {
 }
 
 .input-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+}
 
-        & input[type="text"],
-        & input[type="date"],
-        & textarea {
-            background-color: var(--input-base);
-            border: 1px solid var(--input-stroke);
-            border-radius: 6px;
-            padding: 20px;    
+.input-wrapper input[type="text"],
+.input-wrapper input[type="email"],
+.input-wrapper input[type="tel"],
+.input-wrapper input[type="datetime-local"],
+.input-wrapper textarea {
+  background-color: var(--input-base);
+  border: 1px solid var(--input-stroke);
+  border-radius: 6px;
+  padding: 1rem;
+  outline: none;
+  transition: border-color .2s;
+  color: var(--text-body);
+  font: var(--font-body-md);
+  color-scheme: dark;
+}
 
-            outline: none;
-            transition: border-color 0.3s;
-            
-            color: var(--text-body);
-            color-scheme: dark;
-        }
-
-        & input::placeholder,
-        & textarea::placeholder {
-        color: var(--input-placeholder);
-        }
-
-        & input:focus,
-        & textarea:focus {
-        border-color: var(--brand-light); 
-        }
+.input-wrapper input:focus,
+.input-wrapper textarea:focus {
+  border-color: var(--brand-light);
 }
 
 .input-wrapper label {
@@ -56,11 +52,15 @@ fieldset {
 }
 
 .switch-container {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.25rem;
+    height: 3.5rem;
+    padding: 0.25rem;
+
     background-color: var(--input-base);
-    border: 2px solid var(--input-stroke);
-    border-radius: 8px;
-    gap: 2px;
+    border: 1px solid var(--input-stroke);
+    border-radius: 0.5rem;
 }
 
 .section-title {
@@ -82,27 +82,51 @@ fieldset {
 }
 
 .radio-wrapper {
-    flex: 1;
-    margin: 7px;
+   margin: 0;
 
     & input {
-        display: none;
+        position: absolute;
+        opacity: 0;
     }
 
     & label {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        padding: 4px 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    height: 100%;
+    padding: 0.5rem 1rem;
 
-        border-radius: 6px;        
-        transition: all 0.2s ease-in-out;
+    border-radius: 0.5rem;
+    color: var(--input-placeholder);
+    font: var(--font-body-md);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    & label img {
+        width: 1.5rem;
+        height: 1.5rem;
+        filter: grayscale(1);
+        opacity: 0.85;
+        transition: filter 0.2s, opacity 0.2s;
     }
 
     & input:checked + label {
         background-color: var(--shape-hover);
-        color: var(--text-heading); 
+        color: var(--text-heading);
+        font-weight: 700;
+    }
+
+    & input:checked + label img {
+        filter: brightness(0) saturate(100%) invert(69%) sepia(90%)
+            saturate(1096%) hue-rotate(174deg) brightness(103%) contrast(102%);
+        opacity: 1;
+    }
+
+     & input:focus-visible + label {
+        outline: 2px solid var(--brand-light);
+        outline-offset: 2px;
     }
 }
 
@@ -188,29 +212,297 @@ fieldset {
 }
 
 .image-wrapper {
+    position: relative;
+
+    & input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    & label {
+        display: block;
+        padding: 0.4rem 0.4rem 0.75rem;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        background-color: var(--shape-button);
+        cursor: pointer;
+        transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    & label:hover {
+        background-color: var(--shape-hover);
+    }
+
+    & input:checked + label {
+        border-color: var(--brand-light);
+    }
+
+    & input:focus-visible + label {
+        outline: 2px solid var(--brand-light);
+        outline-offset: 2px;
+    }
+
+    & img {
+        display: block;
+        width: 126px;
+        height: 64px;
+        border-radius: 4px;
+        object-fit: cover;
+    }
+
+    & span {
+        display: block;
+        padding-top: 0.5rem;
+        text-align: center;
+        font: var(--font-body-sm);
+    }
+}
+
+.field-label, .cover-photo {
+    margin-top: 1.5rem;
+}
+
+.switch-style {
     display: flex;
-    flex-direction: column;
-    align-items: center; 
-    background-color: var(--shape-button);
-    padding: 7px 7px 14px 7px;
-    border-radius: 8px;
+    align-items: center;
+    gap: 12px;
 
     & input {
         display: none;
     }
-    
-    & img {
-        width: 126px;
-        height: 64px;
+
+    & .switch-button {
+        width: 64px;
+        height: 32px;
+        padding: 4px;
+
+        display: flex;
+        align-items: center;
+
+        border-radius: 25px;
+        background-color: var(--input-base);
+        border: 1px solid var(--input-stroke);
+
+        cursor: pointer;
+        transition: background-color 0.2s;
     }
+
+    & .switch-thumb {
+        width: 24px;
+        height: 24px;
+
+        border-radius: 50%;
+        background-color: var(--input-stroke);
+
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+    & .switch-text::before {
+        content: "Escuro";
+    }
+
+    & input:checked + .switch-button {
+        background-color: var(--brand-light);
+        border-color: var(--brand-light);
+    }
+   
+    & input:checked + .switch-button .switch-thumb {
+        transform: translateX(32px);
+        background-color: white;
+    }   
     
-    & span {
-        display: block;
-        text-align: center;
-        padding-top: 8px;
+    & input:checked ~ .switch-text::before {
+        content: "Claro";
     }
 }
 
+.file-upload {
+      display: flex;
+      gap: 10px;
+      align-items: center;
 
+      & input {
+        display: none;
+      }
 
+      & .file-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 119px;
+        height: 40px;
+        justify-content: center;
 
+        border-radius: 8px;
+
+        background-color: var(--shape-button);
+        color: var(--text-heading);
+        font: var(--font-body-sm);
+
+        cursor: pointer;
+
+            & img {
+                height: 16px;
+                width: 16px;
+            }
+      }
+
+    & .file-name {
+        color: var(--input-placeholder);
+        font: var(--font-body-sm);
+    }
+}
+
+.error-message {
+    display: none;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--danger);
+    font: var(--font-body-xs);
+
+    & img {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.file-upload {
+    & input:user-invalid ~ .file-button {
+        outline: 1px solid var(--danger);
+    }
+
+    & input:user-invalid ~ .file-name {
+        color: var(--danger);
+    }
+}
+
+.input-wrapper:has(input:user-invalid) {
+    & .error-message {
+        display: flex;
+    }
+}
+
+.contact-section {
+    margin-top: .5rem;
+}
+
+.contact-data {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    & span {
+        font: var(--font-heading-sm);
+    }
+}
+
+.data-name {
+    display: block;
+}
+
+.contact-section {
+    margin-top: 3rem;
+
+    & .section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+
+        & svg {
+            color: var(--input-placeholder);
+        }
+
+        & svg path {
+            fill: currentColor;
+        }
+    }
+
+    & .input-row {
+        margin-bottom: 2rem;
+    }
+
+    & .terms-area {
+        display: grid;
+        gap: 0.75rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--input-stroke);
+    }
+
+    & .checkbox-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        color: var(--text-body);
+        font: var(--font-body-sm);
+        cursor: pointer;
+
+        & input {
+            appearance: none;
+            width: 1.125rem;
+            height: 1.125rem;
+            flex: 0 0 1.125rem;
+            margin-top: 0.1rem;
+            border: 1px solid var(--input-stroke);
+            border-radius: 4px;
+            background-color: var(--input-base);
+            cursor: pointer;
+
+            &:checked {
+                border-color: var(--brand-light);
+                background-color: var(--brand-dark);
+            }
+
+            &:checked::after {
+                content: "";
+                display: block;
+                width: 0.45rem;
+                height: 0.25rem;
+                margin: 0.23rem auto;
+                border-bottom: 2px solid white;
+                border-left: 2px solid white;
+                transform: rotate(-45deg);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--brand-light);
+                outline-offset: 2px;
+            }
+        }
+
+        & a {
+            color: var(--brand-light);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    & .submit-area {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 2.5rem;
+    }
+
+    & .submit-button {
+        border: 0;
+        border-radius: 8px;
+        padding: 0.875rem 1.25rem;
+        background-color: var(--brand-mid);
+        color: var(--text-heading);
+        font: var(--font-body-sm);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--brand-dark);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--brand-light);
+            outline-offset: 3px;
+        }
+    }
+}
